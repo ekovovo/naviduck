@@ -315,3 +315,42 @@ SQL 编辑器（DDL 页、DDL 选项卡，以及 M3 的查询编辑器）的底�
 - `er::SQL_PREVIEW_HEIGHT`（`120` pt）：暂定（ER 图表新建/删除外键确认弹窗 SQL 预览高度）。
 
 - 画布颜色取主题 `palette(cx)`（网格 `color.grid`、页面边框 `color.separator`、选中 `color.accent`、文字 `color.label` / `label_secondary`），不新增颜色 token。
+
+### M8 数据传输、同步与数据字典（规格预登记，代码批次写入）
+
+以下 token 按 [80-data-transfer-sync.md](80-data-transfer-sync.md) §8.1 与 [81-data-dictionary.md](81-data-dictionary.md) §6.2 在代码实施批次写入 `tokens.rs`；标注「暂定」的待对应批次并排目测 / AX 实测后校准。`Pt(n).rems()` 基准 13：
+
+- `transfer::SYNC_WINDOW_WIDTH` / `SYNC_WINDOW_HEIGHT`（`816` / `690`）：`nib:DataTransferWindowController`、`DataSynchronizationWindowController`、`StructureSynchronizationWindowController`、`DataDictionaryWindowController` `/NSWindowRect`（四个窗口共用）。
+- `transfer::TRANSFER_MIN_WIDTH` / `TRANSFER_MIN_HEIGHT`（`655` / `492`）：`nib:DataTransferWindowController/NSMinSize` `{655,492}`（数据传输与数据字典共用最小窗口尺寸）。
+- `transfer::DATA_SYNC_MIN_WIDTH` / `DATA_SYNC_MIN_HEIGHT`（`700` / `632`）：`nib:DataSynchronizationWindowController/NSMinSize`。
+- `transfer::STRUCTURE_SYNC_MIN_WIDTH` / `STRUCTURE_SYNC_MIN_HEIGHT`（`655` / `593`）：`nib:StructureSynchronizationWindowController/NSMinSize`。
+- `transfer::WINDOW_HEADER_HEIGHT`（`72`）：`nib:*WindowController` 顶部横幅 `NSCustomView {0,618},{816,72}`。
+- `transfer::WINDOW_FOOTER_HEIGHT`（`64`）：`nib:*WindowController` 底部操作栏高度（`64 + 554 + 72 = 690`，与内容区 `NSCustomView {0,64},{816,554}` 和顶部 `72` 精确吻合）。
+- `transfer::NAV_BUTTON_WIDTH` / `NAV_BUTTON_HEIGHT`（`90` / `32`）：`nib:DataTransferWindowController` `Back`/`Next` `{90,32}`。
+- `transfer::OPTION_BUTTON_WIDTH`（`72`）：`nib:DataSynchronizationWindowController` `Options` 按钮宽 `{72,24}`（高度随按钮 token）。
+- `transfer::SWAP_BUTTON_SIZE`（`36`）：`nib:SynchronizationGeneralModule` 与 `DataTransferGeneralModule` 交换按钮 `{36,36}`。
+- `transfer::TRANSFER_OPTION_WIDTH` / `TRANSFER_OPTION_HEIGHT`（`600` / `600`）：`nib:DataTransferOptionModule/NSWindowRect`。
+- `transfer::DATA_SYNC_OPTION_WIDTH` / `DATA_SYNC_OPTION_HEIGHT`（`544` / `165`）：`nib:DataSynchronizationOptionModule/NSWindowRect`。
+- `transfer::STRUCTURE_OPTION_WIDTH` / `STRUCTURE_OPTION_HEIGHT`（`660` / `590`）：`nib:StructureSynchronizationOptionModule/NSWindowRect`。
+- `transfer::DATA_SYNC_DEPLOY_OPTION_WIDTH` / `DATA_SYNC_DEPLOY_OPTION_HEIGHT`（`544` / `181`）：`nib:DataSynchronizationDeploymentOptionModule/NSWindowRect`。
+- `transfer::STRUCTURE_DEPLOY_OPTION_WIDTH` / `STRUCTURE_DEPLOY_OPTION_HEIGHT`（`544` / `145`）：`nib:StructureSynchronizationDeploymentOptionModule/NSWindowRect`。
+- `transfer::RECORDSET_GEN_WIDTH` / `RECORDSET_GEN_HEIGHT`（`474` / `211`）：`nib:DataTransferRecordsetGenerator/NSWindowRect`。
+- `transfer::SQL_PREVIEW_DIALOG_WIDTH` / `SQL_PREVIEW_DIALOG_HEIGHT`（`600` / `400`）：`nib:DataTransferSQLPreviewDialog/NSWindowRect`。
+- `transfer::SCRIPT_EDIT_WIDTH` / `SCRIPT_EDIT_HEIGHT`（`754` / `561`）：`nib:SynchronizationSQLEditingPanel/NSWindowRect`。
+- `transfer::COMPARE_PROGRESS_WIDTH` / `COMPARE_PROGRESS_HEIGHT`（`480` / `177`）：`nib:SynchronizationCompareProgressWindowController/NSWindowRect`。
+- `transfer::COMPARE_PROGRESS_BAR_HEIGHT`（`20`）：`nib:SynchronizationCompareProgressWindowController/NSProgressIndicator {440,20}` 高度。
+- `transfer::DEPLOY_PANEL_BAR_HEIGHT`（`39`）：`nib:SynchronizationDeploymentScriptModule` 顶部工具栏 `{0,366},{539,39}` 高度。
+- `transfer::MAPPING_EDIT_WIDTH` / `MAPPING_EDIT_HEIGHT`（`560` / `420`）：暂定（数据同步键映射子弹窗尺寸，待并排目测）。
+- `transfer::FIELD_MAPPING_WIDTH` / `FIELD_MAPPING_HEIGHT`（`560` / `480`）：暂定（数据同步字段映射子弹窗尺寸，待并排目测）。
+- `transfer::ASSISTANT_VIEWER_WIDTH` / `ASSISTANT_VIEWER_HEIGHT`（`640` / `480`）：暂定（数据同步辅助查看器子弹窗尺寸，待并排目测）。
+- `transfer::DDL_DIFF_HEIGHT`（`200`）：暂定（结构同步并排 DDL 比较区高度基准，待并排目测）。
+- `transfer::DIFF_LINE_NUMBER_WIDTH`（`40`）：暂定（结构同步 DDL 比较行号列宽）。
+- `transfer::TREE_SUB_INDENT`（`20`）：`nib:StructureSynchronizationOptionModule` 表子项 x=`188` 相对一级 x=`168` 缩进 `20pt`。
+- `dictionary::LAYOUT_NAV_HEIGHT`（`48`）：`nib:DataDictionaryLayoutTemplateModule` 顶部分段栏 `{0,519},{879,48}` 高度。
+- `dictionary::LAYOUT_PREVIEW_WIDTH`（`397`）：`nib:DataDictionaryLayoutTemplateModule` 左侧预览分栏宽度 `397`。
+- `dictionary::OBJECT_SEARCH_BAR_HEIGHT`（`32`）：`nib:DataDictionaryObjectSelectionModule` 左下搜索工具栏高度 `32`。
+- `dictionary::SEARCH_INPUT_HEIGHT`（`22`）：`nib:DataDictionaryObjectSelectionModule/NSSearchField` `{351,22}` 高度。
+- `dictionary::PREVIEW_MIN_WIDTH`（`280`）：暂定（步骤 4 纯 GPUI 纸张样张最小宽度基准，待并排目测）。
+- `dictionary::RESULT_STATUS_CARD_WIDTH`（`280`）：暂定（生成中状态卡片宽度基准，nib 卡片宽 `240`，为容纳时间文本暂定 `280`）。
+
+M8 复用既有 token（不重复登记）：`transfer::LOG_VIEW_HEIGHT`（`240`）、`transfer::PREVIEW_HEIGHT`（`150`）、`transfer::IMPORT_CONFLICT_WIDTH`（`480`）、`list::ROW_HEIGHT`、`model::COMPARE_ROW_HEIGHT`（`32`）、`font::SIZE_SMALL`、`dictionary::TEMPLATE_CARD_WIDTH`（`165`）/`TEMPLATE_CARD_HEIGHT`（`210`）/`PREVIEW_HEIGHT`（`128`）。M8 差异高亮与状态色不新增颜色 token，统一取 `palette(cx)`（`grid_inserted`、`grid_deleted`、`grid_edited`、`danger`、`success`、`accent`、`separator`、`label` 等）。

@@ -211,7 +211,7 @@
 | F-XFER-001 | 数据传输 | 三步：选择源和目标连接（或文件）与高级选项、选择对象和传输模式、确认并开始；跨数据库类型传输时做类型映射；⇧⌘T。 | data_transfer, data_transfer_1 ~ data_transfer_3 | M8 |
 | F-XFER-002 | 数据同步 | 四步：选择连接和比较选项、表映射、查看数据比较结果（新增、修改、删除行）、编辑并运行脚本。 | data_sync, data_sync_1 ~ data_sync_4 | M8 |
 | F-XFER-003 | 结构同步 | 三步：选择连接和比较选项、查看结构比较结果（对象树加 DDL 对比）、编辑并运行脚本。 | structure_sync, structure_sync_1 ~ structure_sync_3 | M8 |
-| F-XFER-004 | 数据迁移工具 | 面向异构库的迁移流程。 | data_migration | M8 |
+| F-XFER-004 | 数据迁移工具 | 迁移工具集总览（`data_migration.html` 无独立窗口/nib，Navicat「工具」菜单亦无此项）：由导入向导、导出向导、转储 SQL 文件、运行 SQL 文件、数据传输、数据同步、结构同步七个入口共同覆盖。 | data_migration | M8（工具集齐备后收口，见 [80-data-transfer-sync.md](80-data-transfer-sync.md) §1.1/§5.7） |
 
 ## MDL 模型
 
@@ -244,7 +244,7 @@
 | --- | --- | --- | --- | --- |
 | F-TOOL-001 | 服务器监控 | 进程列表（可结束进程）、变量（可编辑）、状态，自动刷新。 | server_monitor | M4 |
 | F-TOOL-002 | 在数据库或模式中查找 | ⇧⌘F 在对象名、数据中查找字符串。 | find_in_db | M4 |
-| F-TOOL-003 | 模式分析 | 分析模式的统计信息与问题。 | schema_analysis | M8 |
+| F-TOOL-003 | 模式分析 | **仅适用于 MongoDB**（`schema_analysis.html` 与 `SchemaAnalysisViewController_mongodb` 实测）：在对象选项卡或数据编辑器对集合/视图抽取样本文档，分析字段类型与数据分布、离群值（支持筛选、字段包含/排除、样本文档数与停止，分布图可切换多字段类型），配置文件 `.nsatmongodb`；入口不在「工具」菜单。原排入 M8 属误归，2026-12-24 经用户确认移出。 | schema_analysis | M14 后续（MongoDB 专项；见 [80-data-transfer-sync.md](80-data-transfer-sync.md) §1.1） |
 | F-TOOL-004 | 数据字典 | 五步向导生成数据库文档（选择数据库、对象和顺序、模板、布局、输出路径）。 | data_dictionary, data_dictionary_1 ~ data_dictionary_5 | M8 |
 | F-TOOL-005 | 数据分析 | 对表或结果集做数据剖析：分布、空值、唯一值、统计图。 | data_profiling, data_profiling_1, data_profiling_2 | M10 |
 | F-TOOL-006 | 数据生成 | 三步向导，按列选择生成器（姓名、地址、邮箱、电话、日期、数字、序列、正则、外键、UUID 等约 40 种）并预览。 | data_generate, data_generate_* | M9 |

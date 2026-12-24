@@ -28,6 +28,8 @@ naviduck 用 [gpui-kit](https://gpui-kit.com/zh-CN/docs/) 全家桶（GPUI、`gp
 | [60-import-export.md](60-import-export.md) | M6：导入导出、SQL 文件运行与转储、连接包与 `.ncx` 导入 |
 | [70-models-er.md](70-models-er.md) | M7：模型工作区、图表画布、概念/逻辑/物理模型、逆向与正向工程、比较、导出、数据字典、对象选项卡 ER 图表视图 |
 | [71-query-builder.md](71-query-builder.md) | M7：查询创建工具（可视化构建 SELECT） |
+| [80-data-transfer-sync.md](80-data-transfer-sync.md) | M8：公共同步/部署底座、数据传输、数据同步、结构同步与迁移工具集收口 |
+| [81-data-dictionary.md](81-data-dictionary.md) | M8：五步数据字典向导与共享字典模板/HTML 渲染引擎（`naviduck-schema`） |
 | [140-dameng.md](140-dameng.md) | M14 达梦 DM8 接入：驱动、方言、目录与首版边界 |
 | [143-mssql.md](143-mssql.md) | M14 Microsoft SQL Server 接入：tiberius 驱动、方言、目录与首版边界 |
 | [150-macos-distribution.md](150-macos-distribution.md) | M15 macOS 免费临时签名、打包与安装边界 |
@@ -138,7 +140,7 @@ flowchart TD
 | `naviduck-app-state` | GPUI 应用状态：`Settings`、`ConnectionStore`、`Workspace` 选择、收藏、虚拟组、代码段、跨 feature 命令、对象 URI、驱动注册表 | M1 |
 | `naviduck-sql` | 方言 trait（词法标志、标识符、字面量、分页、变更 SQL、对象种类、系统库、关键字、事务和 DROP/RENAME）、能力集合 `DialectFeatures` 和唯一的 SQL 扫描器。扫描器只接收 `Lex`，不认识产品名 | M2 |
 | `naviduck-session` | 驱动注册表与会话、元数据缓存状态机（`ScopeCache`）、代码补全信息缓存。注册四个内置驱动 | M1 |
-| `naviduck-schema` | 表草稿的解析、编辑和迁移的执行顺序。产品相关的语句由方言能力方法决定，不依赖界面，也不承担驱动协议 | M4 |
+| `naviduck-schema` | 表草稿的解析、编辑和迁移的执行顺序；M8 实时库结构快照比较（`schema_diff`）与共享数据字典模板/HTML 渲染引擎。产品相关的语句由方言能力方法决定，不依赖界面，也不承担驱动协议 | M4、M8 |
 | `naviduck-sql-log` | SQL 日志文件的写入与轮转 | M3 |
 | `naviduck-headless` | 依赖 `naviduck-model`、`naviduck-db` 和 `naviduck-sqlite` 的编译与运行检查，证明驱动栈不链接 GPUI | M2 |
 | `naviduck-util` | 不依赖界面和驱动的纯函数：SQL 类型名归类、enum/set 列表、十六进制和 JSON 文本、执行计划的树和布局、图表几何与自动布局 | M2 |
@@ -152,7 +154,7 @@ flowchart TD
 | `naviduck-grid` | 结果网格、表查看器 | M2 |
 | `naviduck-query` | 查询编辑器、结果、执行计划、命令列界面、历史日志查看器；查询创建工具在 M7 加入 | M3 |
 | `naviduck-designer` | 表、视图、函数等对象设计器 | M4 |
-| `naviduck-transfer` | 导入导出、数据传输、数据同步、结构同步 | M6、M8 |
+| `naviduck-transfer` | 导入导出、数据传输、数据同步、结构同步、五步数据字典向导（模型比较与字典渲染纯核心在 `naviduck-schema`，feature 之间不互相依赖） | M6、M8 |
 | `naviduck-er` | 模型工作区、模型与图表编辑器、工程向导、图表导出和数据字典（通用画布基元在 `naviduck-ui::diagram` 与 `naviduck-util::diagram`） | M7 |
 | `naviduck-automation` | 备份还原、自动运行 | M9 |
 | `naviduck-bi` | BI 数据源、图表、仪表板 | M10 |
@@ -213,7 +215,7 @@ gpui-kit 的[编码指南](https://gpui-kit.com/zh-CN/docs/coding-guides)和[设
 | M5 | 插件体系 | `naviduck-plugin` |
 | M6 | 导入导出向导、导入 `.ncx` 连接 | `naviduck-transfer` |
 | M7 | 模型和 ER 图；查询创建工具（与 ER 图共用画布，画布基元在 `naviduck-ui::diagram` 与 `naviduck-util::diagram`，见 [70-models-er.md](70-models-er.md) 第 2 节）。ER 图 crate 暂记作 `naviduck-er`：`naviduck-model` 已是纯数据模型 | `naviduck-er`、`naviduck-query`、`naviduck-navigator`（ER 图表视图） |
-| M8 | 数据传输、数据同步、结构同步 | `naviduck-transfer` |
+| M8 | 数据传输、数据同步、结构同步、数据字典与迁移工具集收口（`F-TOOL-003` 模式分析为 MongoDB 专属，移至 `M14 后续（MongoDB 专项）`；见 [80](80-data-transfer-sync.md)、[81](81-data-dictionary.md)） | `naviduck-transfer`、`naviduck-schema`（共享纯引擎） |
 | M9 | 备份还原、自动运行 | `naviduck-automation` |
 | M10 | BI | `naviduck-bi` |
 | M11 | AI 助手 | `naviduck-ai` |

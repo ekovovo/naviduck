@@ -27,7 +27,7 @@
 
 ### 1.2 明确非目标（不得提前混入 M6）
 
-- **M8 数据传输与同步**：跨库直接数据传输（`F-XFER-001`）、数据同步（`F-XFER-002`）、结构同步（`F-XFER-003`）、异构数据迁移（`F-XFER-004`）、模式分析与数据字典（`F-TOOL-003/004`）。
+- **M8 数据传输与同步**：跨库直接数据传输（`F-XFER-001`）、数据同步（`F-XFER-002`）、结构同步（`F-XFER-003`）、迁移工具集收口（`F-XFER-004`，Navicat 无独立窗口）与五步数据字典（`F-TOOL-004`，规格见 [80](80-data-transfer-sync.md)/[81](81-data-dictionary.md)）。`F-TOOL-003` 模式分析经核对仅适用于 MongoDB，已移至 `M14 后续（MongoDB 专项）`，不属于 M6 或 M8 关系型向导范围。
 - **M9 备份还原与自动运行**：naviduck 内置备份/还原（`F-AUTO-001 ~ 003`）、从备份提取 SQL（`F-QRY-017`）、`launchd` 计划批处理（`F-AUTO-004/005`）、外部 CLI 工具路径偏好设置（`F-PREF-009`）。M6 仅允许**保存/加载导入导出配置文件**，不实现计划调度。
 - **M5 插件运行时**：`gpui-shell` JS 运行时加载、插件目录扫描、权限弹窗与 `event.kind = "import" / "export"` 宿主循环（`F-PLUG-001 ~ 008`）。M6 只定义稳定的 `FormatRegistry` 与纯数据接口，不引入 QuickJS 或修改 `naviduck-plugin`。
 - **M11 AI 功能**：智能字段映射建议、错误自然语言修复（`F-AI-*`、`F-QRY-018`）。

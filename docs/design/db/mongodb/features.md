@@ -19,3 +19,5 @@ MongoDB 属于 `Document` 类别，数据编辑器、查询、设计器都需要
 | F-MONGO-013 | 工具 | MongoDump、MongoRestore、MongoImport、MongoExport 的图形界面。 | mongo_dump_restore, mongo_dump, mongo_restore, mongo_import_export, mongo_import, mongo_export |
 | F-MONGO-014 | 命令监控 | 实时查看服务器上执行的命令。 | command_monitor |
 | F-MONGO-015 | 备份差异 | NoSQL 备份与还原。 | backup |
+
+> **交叉引用（`F-TOOL-003` 模式分析）**：`schema_analysis.html`（`SchemaAnalysisViewController_mongodb`）经本地帮助与 nib 核对**仅适用于 MongoDB 集合/视图**（样本文档字段类型与分布分析，配置文件 `.nsatmongodb`）。其功能编号保留在 [功能清单](../../01-feature-inventory.md) 的 `F-TOOL-003`（不另建 `F-MONGO-016` 重复编号），目标里程碑已从 M8 调整为 `M14 后续（MongoDB 专项）`。
