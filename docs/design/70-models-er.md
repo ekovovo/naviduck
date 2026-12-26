@@ -297,5 +297,5 @@
 7. **模型工作区存储路径与格式**：`config_dir()/models/<id>.nmodel`（JSON，`version: 1`，原子写）；Navicat 的 `.nmodel` 专有格式不兼容，外部文件仅限 naviduck 自己的格式。M12 同步直接同步这个目录和文件。
 8. **自动恢复范围**：自动恢复快照包含已打开工作区的全部文档与编辑草稿，按模型工作区间隔定时写、退出时 flush、启动时提示恢复；未打开的工作区文件不自动保存，「保存」仍由用户触发或关闭确认执行。
 9. **首版默认值**（视觉验收时可按并排实测微调，调整记录到 02 token 表）：网格步长 10pt、默认纸张 A4 纵向、缩放范围 25%~400%、初始缩放 100%、导出 2× 白底、JPG 质量 90、自动布局默认质量 3 / 对象距离 3 / 两个开关开、比较选项默认除「用级联删除」关和「标识符大小写相关」服务器默认外全选、数据字典 4 套内置模板名为「标准/简洁/现代/详细」、默认文件名 `DataDictionary_YYYYMMDDHHMMSS.html`、单张图像内嵌上限 10 MiB。
-10. **M8 数据字典工具复用**：`DataDictionary*WindowController` 五步向导 nib 属 M8 的 F-TOOL-004；M7 只实现模型工作区内的数据字典对象和生成引擎，M8 规格引用本节的模板与渲染规则，不另建一套。
+10. **M8 数据字典工具复用**：`DataDictionary*WindowController` 五步向导 nib 属 M8 的 F-TOOL-004；M7 只实现模型工作区内的数据字典对象和生成引擎，M8 规格引用本节的模板与渲染规则，不另建一套。M8 规格已定稿为 [81-data-dictionary.md](81-data-dictionary.md)：批次 D 把 `config.rs` 与 `render.rs` 纯配置/渲染核心下沉至 `naviduck-schema::dictionary`，`naviduck-er` 通过薄适配器复用同一渲染器并保持 `.nmodel` 配置 serde 格式与现有测试不变。
 11. **M12 同步**：模型工作区的同步在 M12 按其规格接入 `.nmodel` 和设置目录，M7 不预留额外接口。

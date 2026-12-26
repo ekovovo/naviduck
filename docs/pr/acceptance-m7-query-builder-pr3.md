@@ -28,7 +28,7 @@
    - 自建仓表/自插种子/测完清理（`qb_pr3_cat_<label>`、`qb_pr3_item_<label>` 外键两表）：
      - `builder_generated_sql_executes_on_sqlite`（**无环境门禁，本地直接执行**）：生成的 JOIN + WHERE + SUM/COUNT 聚合 + GROUP BY + HAVING + ORDER BY DESC + `LIMIT/OFFSET` SQL 在真实 SQLite 上执行并核对精确结果行；子查询 FROM 生成的 SQL 与 `preview_sql` 仅当前层预览文本也实际执行并核对行数/结果。
      - `builder_generated_sql_executes_on_mysql_mariadb_postgres`（`NAVIDUCK_LIVE=1` 门禁，CI `Integration` 工作流 `--lib` 直接包含运行）：MySQL 8（`127.0.0.1:13306`）、MariaDB 11（`13307`）、PostgreSQL 16（`15432`）各自用对应 `Dialect` 生成 SQL 建种子执行并核对行集、子查询与当前层预览片段。
-   - 本机未安装 Docker Desktop/守护进程，故本地实跑 SQLite 实库测试与全量非实库测试；MySQL/MariaDB/PostgreSQL 实库执行交由 PR 的 GitHub `Integration`（`mysql mariadb postgres`）CI job 实测验证（推送后跟踪结果并在验收记录中补记 CI 结果链接）。
+   - 本机未安装 Docker Desktop/守护进程，故本地实跑 SQLite 实库测试与全量非实库测试；MySQL/MariaDB/PostgreSQL 实库执行已由 PR #68 与合入 `main`（`58870c9`）后的 GitHub `Integration`（`mysql mariadb postgres`）CI job 实测通过（见第 4 节）。
 
 ## 2. 偏差与说明（71 §9 已定取舍下的边界）
 
@@ -57,4 +57,4 @@
 | UI 基件 | `cargo test -p naviduck-ui` | `UI_EXIT=0` |
 | 外壳测试 | `cargo test -p naviduck --lib --test app_menu --test close_prompt --test command_catalog --test command_palette --test preferences_entry --test tabs` | `SHELL_EXIT=0` |
 | 全量浅深色截图与目测 | `cargo test -p naviduck --test snapshot` | `SNAP_EXIT=0`；已查看 `query-builder.png`、`query-builder-dark.png`、`query-builder-select-tab.png`、`query-builder-select-tab-dark.png`（结果位置临时设 `NewPage` 拍摄后还原，画面展示完整画布双卡片+`INNER` 连线、七个页签条、FROM/SELECT 可编辑行与右侧 SQL 预览，浅深色排版均正常；截图未提交） |
-| 多库实库执行（MySQL 8 / MariaDB 11 / PostgreSQL 16） | `builder::live_tests::builder_generated_sql_executes_on_mysql_mariadb_postgres`（`NAVIDUCK_LIVE=1` 门禁，`--lib` 由 CI `Integration` 工作流执行） | 测试已编写完成（自建外键两表与种子、生成 SQL 与预览片段执行后核对行、测完 DROP 清理）；本机未安装 Docker 守护进程未本地执行，**待 PR 的 CI `mysql mariadb postgres` job 通过后 `F-QRY-013` 在 `progress.md` 转为 `完成`** |
+| 多库实库执行（MySQL 8 / MariaDB 11 / PostgreSQL 16） | `builder::live_tests::builder_generated_sql_executes_on_mysql_mariadb_postgres`（`NAVIDUCK_LIVE=1` 门禁，`--lib` 由 CI `Integration` 工作流执行） | **已通过**：PR #68 的 `Integration / mysql mariadb postgres`（[run 51591813484](https://github.com/ekovovo/naviduck/actions/runs/51591813484/job/159458780829)）与合并至 `main`（`58870c9`）后的 `Integration / mysql mariadb postgres`（[run 51611642456](https://github.com/ekovovo/naviduck/actions/runs/51611642456)）均通过；`F-QRY-013` 与 M7 已在 `progress.md` 收口为 `完成` |

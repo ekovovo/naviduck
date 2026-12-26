@@ -13,7 +13,7 @@ M14 的第三个数据库，也是文档模型（`Family::Document`）首例。�
 - 集合数据编辑器（`naviduck-doc`）：网格视图、树视图、JSON 视图三种视图切换（F-MONGO-007）；Filter / Sort JSON 筛选与排序；Skip/Limit 分页浏览；新增文档、编辑整条文档 JSON 并替换保存、删除文档。
 - 命令列界面（`naviduck-doc`）：支持数据库切换、JSON `runCommand` 及常用 Shell 风格语句（`show dbs`、`show collections`、`use <db>`、`db.runCommand({...})`、`db.<coll>.find(...)`、`findOne(...)`、`countDocuments(...)`、`insertOne(...)`、`deleteOne(...)`、`deleteMany(...)`、`stats()`），结果格式化为 `ResultSet` 文本表输出，并记入历史日志。
 
-首版不做（后续任务）：副本集/分片/SRV 连接模式与高级重试页（F-MONGO-001/002）、集合校验规则/时间序列/索引设计器（F-MONGO-004/005）、JS 函数/MapReduce/GridFS（F-MONGO-006）、查询创建工具与聚合管道 `.nagg`（F-MONGO-009/010）、维护/用户角色/MongoDump-Import 工具/命令监控/备份（F-MONGO-011~015）。
+首版不做（后续任务）：副本集/分片/SRV 连接模式与高级重试页（F-MONGO-001/002）、集合校验规则/时间序列/索引设计器（F-MONGO-004/005）、JS 函数/MapReduce/GridFS（F-MONGO-006）、查询创建工具与聚合管道 `.nagg`（F-MONGO-009/010）、维护/用户角色/MongoDump-Import 工具/命令监控/备份（F-MONGO-011~015）、模式分析（F-TOOL-003，原误排入 M8，已核对仅适用于 MongoDB 后移至本专项后续）。
 
 ## 2. 连接参数与 DriverInfo
 
